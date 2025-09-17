@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics - AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <!-- Tailwind CDN for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      .gradient-text {
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+        <div class="flex items-center gap-3">
+          <img src="pictures/dept_logo.png" alt="Dept Logo" class="h-10 w-10 object-contain" />
+          <h1 class="text-xl font-bold gradient-text">AIML & DS Dept</h1>
+        </div>
+        <ul class="flex gap-6 items-center">
+          <li><a href="academics.html" class="hover:text-indigo-500">Academics</a></li>
+          <li><a href="labs.html" class="hover:text-indigo-500">Labs</a></li>
+          <li><a href="projects.html" class="hover:text-indigo-500">Projects</a></li>
+          <li><a href="directory.html" class="hover:text-indigo-500">Directory</a></li>
+        </ul>
+        <div id="nav-auth" class="flex items-center gap-4 min-w-[120px] justify-end">
+          <!-- Auth buttons/user dropdown injected by JS -->
+        </div>
+      </div>
+    </nav>
+    <!-- Modern Footer -->
+    <footer class="bg-white mt-16 shadow-inner border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-2">
+          <img src="pictures/dept_logo.png" alt="Dept Logo" class="h-8 w-8 object-contain" />
+          <span class="font-semibold text-gray-700">AIML & DS Department</span>
+        </div>
+        <nav class="flex gap-6 text-sm">
+          <a href="index.html" class="hover:text-indigo-500">Home</a>
+          <a href="academics.html" class="hover:text-indigo-500">Academics</a>
+          <a href="labs.html" class="hover:text-indigo-500">Labs</a>
+          <a href="projects.html" class="hover:text-indigo-500">Projects</a>
+          <a href="directory.html" class="hover:text-indigo-500">Directory</a>
+        </nav>
+        <div class="text-xs text-gray-400">&copy; 2024 AIML & DS Dept. All rights reserved.</div>
+      </div>
+    </footer>
+              </select>
+            </div>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-16">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <h4 class="text-xl font-bold gradient-text mb-3">
+            AIML & DS Department
+          </h4>
+          <p>
+            Empowering students with cutting-edge AI and Machine Learning
+            education for tomorrow&apos;s challenges.
+          </p>
+          <img
+            src="pictures/campus.jpg"
+            alt="Campus"
+            class="mt-4 rounded-lg w-full h-32 object-cover"
+          />
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-3">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="academics.html" class="hover:text-white">Academics</a></li>
+            <li><a href="labs.html" class="hover:text-white">Labs</a></li>
+            <li><a href="projects.html" class="hover:text-white">Projects</a></li>
+            <li><a href="directory.html" class="hover:text-white">Directory</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-3">Contact Us</h4>
+          <ul class="space-y-2">
+            <li>📧 aiml@college.edu</li>
+            <li>📞 +91-98765-43210</li>
+            <li>📍 Campus Building A, Floor 3</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 py-6 text-center text-sm">
+        &copy; 2025 AIML & DS Department. All rights reserved.
+      </div>
+    </footer>
+            <button type="submit" class="w-full bg-indigo-600 text-white font-semibold rounded-lg py-2 hover:bg-indigo-700 transition">Sign Up</button>
+          </form>
+        </div>
+      </div>
+      <style>
+        .modal-card { box-shadow: 0 8px 40px 0 rgba(0,0,0,0.18); }
+        .tab-btn { outline: none; border: none; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .tab-btn:focus { z-index: 1; }
+        @media (max-width: 500px) {
+          .modal-card { max-width: 98vw; padding: 0; }
+          .modal-card > .p-8 { padding: 1.5rem !important; }
+        }
+      </style>
+    </div>
+  <script src="js/main.js"></script>
+
+  <!-- Hero -->
+  <main>
+    <section class="analytics-hero parallax" data-parallax="0.3">
+      <div class="hero-content">
+        <h1 class="typing-effect"><i class="fas fa-chart-bar"></i> Analytics Dashboard</h1>
+        <p class="fade-in">Comprehensive insights into department performance and student progress.</p>
+      </div>
+    </section>
+
+    <div class="analytics-panel-layout">
+      <!-- Sidebar -->
+      <aside class="analytics-sidebar">
+        <ul class="analytics-menu">
+          <li class="analytics-menu-item active" data-target="metrics-card"><i class="fas fa-tachometer-alt"></i> Key Metrics</li>
+          <li class="analytics-menu-item" data-target="attendance-card"><i class="fas fa-clipboard-check"></i> Attendance</li>
+          <li class="analytics-menu-item" data-target="performance-card"><i class="fas fa-chart-line"></i> Performance</li>
+          <li class="analytics-menu-item" data-target="course-card"><i class="fas fa-book"></i> Courses</li>
+          <li class="analytics-menu-item" data-target="project-card"><i class="fas fa-project-diagram"></i> Projects</li>
+          <li class="analytics-menu-item" data-target="faculty-card"><i class="fas fa-chalkboard-teacher"></i> Faculty</li>
+        </ul>
+      </aside>
+
+      <!-- Main Panel -->
+      <section class="analytics-panel-content">
+        <!-- Key Metrics -->
+        <div class="analytics-card metrics-card fade-in" id="metrics-card">
+          <h3><i class="fas fa-tachometer-alt"></i> Key Metrics</h3>
+          <div class="metrics-grid">
+            <div class="metric-item"><i class="fas fa-users"></i><span class="metric-number">156</span><span class="metric-label">Students</span></div>
+            <div class="metric-item"><i class="fas fa-chalkboard-teacher"></i><span class="metric-number">12</span><span class="metric-label">Faculty</span></div>
+            <div class="metric-item"><i class="fas fa-graduation-cap"></i><span class="metric-number">8</span><span class="metric-label">Courses</span></div>
+            <div class="metric-item"><i class="fas fa-project-diagram"></i><span class="metric-number">45</span><span class="metric-label">Projects</span></div>
+          </div>
+        </div>
+
+        <!-- Attendance -->
+        <div class="analytics-card attendance-card fade-in" id="attendance-card" style="display:none;">
+          <h3><i class="fas fa-clipboard-check"></i> Attendance Overview</h3>
+          <div class="attendance-chart">
+            <div class="chart-bar" style="height:85%;background:linear-gradient(45deg,#28a745,#20c997);"><span>AI Fundamentals (85%)</span></div>
+            <div class="chart-bar" style="height:92%;background:linear-gradient(45deg,#007bff,#0056b3);"><span>Machine Learning (92%)</span></div>
+            <div class="chart-bar" style="height:78%;background:linear-gradient(45deg,#ffc107,#e0a800);"><span>Data Structures (78%)</span></div>
+            <div class="chart-bar" style="height:88%;background:linear-gradient(45deg,#dc3545,#c82333);"><span>Python Programming (88%)</span></div>
+          </div>
+        </div>
+
+        <!-- Performance -->
+        <div class="analytics-card performance-card fade-in" id="performance-card" style="display:none;">
+          <h3><i class="fas fa-chart-line"></i> Performance Trends</h3>
+          <div class="performance-chart">
+            <div class="chart-line">
+              <div class="line-point" style="left:0%;top:20%;"></div>
+              <div class="line-point" style="left:25%;top:35%;"></div>
+              <div class="line-point" style="left:50%;top:45%;"></div>
+              <div class="line-point" style="left:75%;top:60%;"></div>
+              <div class="line-point" style="left:100%;top:75%;"></div>
+            </div>
+            <div class="chart-labels"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span></div>
+          </div>
+        </div>
+
+        <!-- Courses -->
+        <div class="analytics-card course-card fade-in" id="course-card" style="display:none;">
+          <h3><i class="fas fa-book"></i> Course Analytics</h3>
+          <div class="course-item"><h4>AI Fundamentals <small>(45 students)</small></h4><p>Avg: B+ | Completion: 92% | Satisfaction: 4.2/5</p></div>
+          <div class="course-item"><h4>Machine Learning <small>(38 students)</small></h4><p>Avg: A- | Completion: 88% | Satisfaction: 4.5/5</p></div>
+        </div>
+
+        <!-- Projects -->
+        <div class="analytics-card project-card fade-in" id="project-card" style="display:none;">
+          <h3><i class="fas fa-project-diagram"></i> Project Stats</h3>
+          <div class="project-stats">
+            <div><strong>Completed:</strong> 15 | <strong>In Progress:</strong> 25 | <strong>Planning:</strong> 5</div>
+            <div><strong>AI/ML:</strong> 20 | <strong>Data Analysis:</strong> 12 | <strong>Web Dev:</strong> 8 | <strong>Research:</strong> 5</div>
+          </div>
+        </div>
+
+        <!-- Faculty -->
+        <div class="analytics-card faculty-card fade-in" id="faculty-card" style="display:none;">
+          <h3><i class="fas fa-chalkboard-teacher"></i> Faculty Members</h3>
+          <ul class="faculty-list">
+            <li><i class="fas fa-user"></i> Dr ALPHA VIJAYAN</li>
+            <li><i class="fas fa-user"></i> Dr AMBILY BALARAM</li>
+            <li><i class="fas fa-user"></i> AMOS BORTIEW</li>
+            <li><i class="fas fa-user"></i> Dr ANCY NIDHIN P R</li>
+            <li><i class="fas fa-user"></i> ARUL V</li>
+            <li><i class="fas fa-user"></i> Dr ARUNA S K</li>
+            <li><i class="fas fa-user"></i> ATHULYA S</li>
+            <li><i class="fas fa-user"></i> Dr BABU KUMAR S</li>
+            <li><i class="fas fa-user"></i> Dr BIJEESH T V</li>
+            <li><i class="fas fa-user"></i> CHAITRA P C</li>
+            <li><i class="fas fa-user"></i> CYNTHIA C</li>
+            <li><i class="fas fa-user"></i> Dr DEBARKA MUKHOPADHYAY</li>
+            <li><i class="fas fa-user"></i> Dr DIVYA VETRIVEERAN</li>
+            <li><i class="fas fa-user"></i> Dr GNANA PRAKASI O S</li>
+            <li><i class="fas fa-user"></i> Dr JANANI V S</li>
+            <li><i class="fas fa-user"></i> Dr JENO LOVESUM S P</li>
+            <li><i class="fas fa-user"></i> Dr KUKATLAPALLI PRADEEP KUMAR</li>
+            <li><i class="fas fa-user"></i> Dr MANIKANDAKUMAR M</li>
+            <li><i class="fas fa-user"></i> Dr MANJUNATHA SWAMY C</li>
+            <li><i class="fas fa-user"></i> Dr MARY ANITA E A</li>
+            <li><i class="fas fa-user"></i> Dr MARY JASMINE E</li>
+            <li><i class="fas fa-user"></i> Dr MAUSUMI GOSWAMI</li>
+            <li><i class="fas fa-user"></i> Dr MELBIN J REENA</li>
+            <li><i class="fas fa-user"></i> Dr MICHAEL MOSES T</li>
+            <li><i class="fas fa-user"></i> Dr NEETHU P S</li>
+            <li><i class="fas fa-user"></i> Dr POONGODI C</li>
+            <li><i class="fas fa-user"></i> Dr RAGHAVENDRA S</li>
+            <li><i class="fas fa-user"></i> Dr RAJKUMAR RAJAVEL</li>
+            <li><i class="fas fa-user"></i> Dr REKHA V</li>
+            <li><i class="fas fa-user"></i> Dr SAGAYA ARULMARY SOLOMON AROCKIA DOSS</li>
+            <li><i class="fas fa-user"></i> Dr SANDEEP KUMAR</li>
+            <li><i class="fas fa-user"></i> SANTHRUPTH B C</li>
+            <li><i class="fas fa-user"></i> Dr SHIJU GEORGE</li>
+            <li><i class="fas fa-user"></i> Dr SUJATHA A K</li>
+            <li><i class="fas fa-user"></i> SWATI RAJ</li>
+            <li><i class="fas fa-user"></i> VIGNESHWARAN T</li>
+            <li><i class="fas fa-user"></i> Dr VINODHA D</li>
+            <li><i class="fas fa-user"></i> Dr XAVIER C</li>
+            <li><i class="fas fa-user"></i> Dr. Surendran R</li>
+            <li><i class="fas fa-user"></i> Dr. Udaya Kumar K</li>
+            <li><i class="fas fa-user"></i> Dr. Usha M</li>
+            <li><i class="fas fa-user"></i> Dr. Valarmathi M</li>
+            <li><i class="fas fa-user"></i> Dr. Vani R</li>
+            <!-- etc., load full list -->
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-16">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <h4 class="text-xl font-bold gradient-text mb-3">
+            AIML & DS Department
+          </h4>
+          <p>
+            Empowering students with cutting-edge AI and Machine Learning
+            education for tomorrow&apos;s challenges.
+          </p>
+          <img
+            src="pictures/campus.jpg"
+            alt="Campus"
+            class="mt-4 rounded-lg w-full h-32 object-cover"
+          />
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-3">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="academics.html" class="hover:text-white">Academics</a></li>
+            <li><a href="labs.html" class="hover:text-white">Labs</a></li>
+            <li><a href="projects.html" class="hover:text-white">Projects</a></li>
+            <li><a href="directory.html" class="hover:text-white">Directory</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-3">Contact Us</h4>
+          <ul class="space-y-2">
+            <li>📧 aiml@college.edu</li>
+            <li>📞 +91-98765-43210</li>
+            <li>📍 Campus Building A, Floor 3</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 py-6 text-center text-sm">
+        &copy; 2025 AIML & DS Department. All rights reserved.
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+    // Modal tab switching and trigger logic
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabLogin = document.getElementById('tab-login');
+      const tabSignup = document.getElementById('tab-signup');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const loginModal = document.getElementById('login-modal');
+      const closeModal = document.getElementById('close-login-modal');
+      // Ensure modal is hidden by default
+      if (loginModal) loginModal.classList.add('hidden');
+
+      // Open modal and switch tab
+      function openModal(tab) {
+        loginModal.classList.remove('hidden');
+        if (tab === 'signup') {
+          tabSignup.click();
+        } else {
+          tabLogin.click();
+        }
+      }
+      // Attach to nav buttons
+      setTimeout(() => {
+        const navLogin = document.getElementById('open-login-modal');
+        const navSignup = document.querySelector('a[href="signup.html"]');
+        if (navLogin) navLogin.onclick = () => openModal('login');
+        if (navSignup) navSignup.onclick = (e) => { e.preventDefault(); openModal('signup'); };
+      }, 100);
+
+      // Close modal
+      if (closeModal) closeModal.onclick = () => loginModal.classList.add('hidden');
+
+      // Tab switching
+      if (tabLogin && tabSignup && loginForm && signupForm) {
+        tabLogin.onclick = function() {
+          tabLogin.classList.add('bg-indigo-600','text-white');
+          tabLogin.classList.remove('bg-gray-50','text-indigo-600');
+          tabSignup.classList.remove('bg-indigo-600','text-white');
+          tabSignup.classList.add('bg-gray-50','text-indigo-600');
+          loginForm.classList.remove('hidden');
+          signupForm.classList.add('hidden');
+        };
+        tabSignup.onclick = function() {
+          tabSignup.classList.add('bg-indigo-600','text-white');
+          tabSignup.classList.remove('bg-gray-50','text-indigo-600');
+          tabLogin.classList.remove('bg-indigo-600','text-white');
+          tabLogin.classList.add('bg-gray-50','text-indigo-600');
+          signupForm.classList.remove('hidden');
+          loginForm.classList.add('hidden');
+        };
+      }
+      // Signup form handler
+      // Show/hide department field based on role (always active)
+      const signupRole = document.getElementById('signup-role');
+      const deptGroup = document.getElementById('dept-group');
+      function updateDeptField() {
+        const deptInput = document.getElementById('signup-department');
+        if (signupRole.value === 'student' || signupRole.value === 'faculty') {
+          deptGroup.style.display = '';
+          deptInput.setAttribute('required', 'required');
+        } else {
+          deptGroup.style.display = 'none';
+          deptInput.removeAttribute('required');
+          deptInput.value = '';
+        }
+      }
+      if (signupRole && deptGroup) {
+        signupRole.addEventListener('change', updateDeptField);
+        // Show/hide on initial load
+        updateDeptField();
+      }
+
+      if (signupForm) {
+        signupForm.onsubmit = async function(e) {
+          e.preventDefault();
+          const name = document.getElementById('signup-fullName').value.trim();
+          const email = document.getElementById('signup-email').value.trim();
+          const role = document.getElementById('signup-role').value;
+          const password = document.getElementById('signup-password').value;
+          const confirmPassword = document.getElementById('signup-confirmPassword').value;
+          let department = '';
+          if (password !== confirmPassword) {
+            alert('Passwords do not match.');
+            return;
+          }
+          const terms = document.getElementById('signup-terms').checked;
+          if (!terms) {
+            alert('You must agree to the terms and conditions.');
+            return;
+          }
+          // Department required for student/faculty
+          if (role === 'student' || role === 'faculty') {
+            department = document.getElementById('signup-department').value.trim();
+            if (!department) {
+              alert('Please enter your department.');
+              return;
+            }
+          } else {
+            department = null;
+            // Also clear the field visually
+            const deptInput = document.getElementById('signup-department');
+            if (deptInput) deptInput.value = '';
+          }
+          try {
+            const payload = { name, email, password, role };
+            if (role === 'student' || role === 'faculty') payload.department = department;
+            if (role === 'admin') payload.department = null;
+            const res = await fetch('/api/auth/signup', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (res.ok) {
+              alert('Signup successful! You can now log in.');
+              tabLogin.click();
+            } else {
+              let msg = 'Signup failed.';
+              if (data && data.error) msg += '\n' + data.error;
+              if (data && data.details) msg += '\n' + data.details;
+              alert(msg);
+            }
+          } catch (err) {
+            alert('Signup failed. Please try again.');
+          }
+        };
+      }
+
+      // Analytics specific functionality
+      function loadAnalyticsContent() {
+        if (!checkAccess('view_analytics')) {
+          alert('Access denied.');
+          window.location.href='index.html';
+          return;
+        }
+        console.log('Analytics loaded for:', currentUser.name);
+      }
+
+      loadAnalyticsContent();
+      // Sidebar Tabs
+      document.querySelectorAll('.analytics-menu-item').forEach(item=>{
+        item.addEventListener('click', function(){
+          document.querySelectorAll('.analytics-menu-item').forEach(i=>i.classList.remove('active'));
+          this.classList.add('active');
+          const target=this.getAttribute('data-target');
+          document.querySelectorAll('.analytics-panel-content .analytics-card').forEach(card=>{
+            card.style.display=(card.id===target)?'':'none';
+          });
+        });
+      });
+    });
+    </script>
+</body>
+</html>

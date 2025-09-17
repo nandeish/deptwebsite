@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects - AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <!-- Tailwind CDN for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      .gradient-text {
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+        <div class="flex items-center gap-3">
+          <img src="pictures/dept_logo.png" alt="Dept Logo" class="h-10 w-10 object-contain" />
+          <h1 class="text-xl font-bold gradient-text">AIML & DS Dept</h1>
+        </div>
+        <ul class="flex gap-6 items-center">
+          <li><a href="academics.html" class="hover:text-indigo-500">Academics</a></li>
+          <li><a href="labs.html" class="hover:text-indigo-500">Labs</a></li>
+          <li><a href="projects.html" class="hover:text-indigo-500">Projects</a></li>
+          <li><a href="directory.html" class="hover:text-indigo-500">Directory</a></li>
+        </ul>
+        <div id="nav-auth" class="flex items-center gap-4 min-w-[120px] justify-end">
+          <!-- Auth buttons/user dropdown injected by JS -->
+        </div>
+      </div>
+    </nav>
+
+    <!-- Combined Login/Signup Modal (Improved Layout) -->
+    <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 hidden">
+      <div class="modal-card w-full max-w-md bg-white rounded-2xl shadow-2xl p-0 relative flex flex-col overflow-hidden">
+        <button id="close-login-modal" class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 text-2xl z-10">&times;</button>
+        <div class="flex w-full">
+          <button id="tab-login" class="tab-btn flex-1 py-4 text-lg font-bold rounded-none border-b-2 border-indigo-600 bg-white text-indigo-600 transition">Login</button>
+          <button id="tab-signup" class="tab-btn flex-1 py-4 text-lg font-bold rounded-none border-b-2 border-transparent bg-gray-50 text-gray-500 transition">Sign Up</button>
+        </div>
+        <div class="p-8">
+          <form id="login-form" class="space-y-6">
+            <h2 class="text-2xl font-bold mb-4 text-center gradient-text">Login</h2>
+            <div>
+              <label class="block text-sm font-medium mb-1">Email</label>
+              <input type="email" id="login-email" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Password</label>
+              <input type="password" id="login-password" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 text-white font-semibold rounded-lg py-2 hover:bg-indigo-700 transition">Login</button>
+          </form>
+          <form id="signup-form" class="space-y-6 hidden">
+            <h2 class="text-2xl font-bold mb-4 text-center gradient-text">Sign Up</h2>
+            <div>
+              <label class="block text-sm font-medium mb-1">Full Name</label>
+              <input type="text" id="signup-fullName" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required placeholder="Enter your full name" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Email Address</label>
+              <input type="email" id="signup-email" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required placeholder="Enter your email" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Role</label>
+              <select id="signup-role" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required>
+                <option value="">Select your role</option>
+                <option value="student">Student</option>
+                <option value="faculty">Faculty</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div id="dept-group" style="display:none;">
+              <label class="block text-sm font-medium mb-1">Department</label>
+              <input type="text" id="signup-department" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" placeholder="Enter your department" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Password</label>
+              <input type="password" id="signup-password" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required placeholder="Create a password" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Confirm Password</label>
+              <input type="password" id="signup-confirmPassword" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required placeholder="Confirm your password" />
+            </div>
+            <div class="flex items-center">
+              <input type="checkbox" id="signup-terms" class="mr-2" required />
+              <label for="signup-terms" class="text-sm">I agree to the terms and conditions</label>
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 text-white font-semibold rounded-lg py-2 hover:bg-indigo-700 transition">Sign Up</button>
+          </form>
+        </div>
+      </div>
+      <style>
+        .modal-card { box-shadow: 0 8px 40px 0 rgba(0,0,0,0.18); }
+        .tab-btn { outline: none; border: none; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .tab-btn:focus { z-index: 1; }
+        @media (max-width: 500px) {
+          .modal-card { max-width: 98vw; padding: 0; }
+          .modal-card > .p-8 { padding: 1.5rem !important; }
+        }
+      </style>
+    </div>
+            <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-sm relative">
+                <button id="close-login-modal" class="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-2xl">&times;</button>
+                <h2 class="text-2xl font-bold mb-6 text-center gradient-text">Login</h2>
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Email</label>
+                        <input type="email" id="login-email" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Password</label>
+                        <input type="password" id="login-password" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white font-semibold rounded-lg py-2 hover:bg-indigo-700 transition">Login</button>
+                </form>
+                <div class="text-center mt-4 text-sm">
+                    Don't have an account? <a href="signup.html" class="text-indigo-600 hover:underline">Sign up</a>
+                </div>
+            </div>
+        </div>
+    <script src="js/main.js"></script>
+
+    <main>
+                <div class="main-content-wrapper text-center">
+                        <div class="primary-content">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-extrabold gradient-text mb-4">Student & Faculty Projects</h2>
+                                <p class="text-lg text-gray-600 mb-8">Showcasing innovative projects and collaborative research in AIML & DS.</p>
+                            </div>
+                <!-- Student View -->
+                <div id="student-view" style="display: none;">
+                    <section class="about-dept">
+                        <h2><i class="fas fa-project-diagram"></i> My Projects</h2>
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Active Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">85%</span>
+                                <span class="stat-label">Average Grade</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-project-diagram"></i> Project Title</th>
+                                    <th><i class="fas fa-user"></i> Supervisor</th>
+                                    <th><i class="fas fa-calendar"></i> Due Date</th>
+                                    <th><i class="fas fa-status"></i> Status</th>
+                                    <th><i class="fas fa-actions"></i> Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Chatbot Development</td>
+                                    <td>Dr. Meera Nair</td>
+                                    <td>2025-02-15</td>
+                                    <td><span class="status in-progress">In Progress</span></td>
+                                    <td><button onclick="viewProject('CHAT001')" class="btn-small">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Data Analysis Project</td>
+                                    <td>Prof. Rahul S</td>
+                                    <td>2025-01-30</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                    <td><button onclick="viewProject('DATA001')" class="btn-small">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+
+                <!-- Faculty/Admin View -->
+                <div id="faculty-view" style="display: none;">
+                    <section class="about-dept">
+                        <h2><i class="fas fa-project-diagram"></i> Project Management</h2>
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number">15</span>
+                                <span class="stat-label">Total Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">In Progress</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">7</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                        </div>
+                        <div class="project-controls">
+                            <button onclick="createNewProject()" class="btn-primary">
+                                <i class="fas fa-plus"></i> Create New Project
+                            </button>
+                            <button onclick="exportProjects()" class="btn-secondary">
+                                <i class="fas fa-file-export"></i> Export Data
+                            </button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-project-diagram"></i> Project Title</th>
+                                    <th><i class="fas fa-user"></i> Student</th>
+                                    <th><i class="fas fa-calendar"></i> Due Date</th>
+                                    <th><i class="fas fa-status"></i> Status</th>
+                                    <th><i class="fas fa-grade"></i> Grade</th>
+                                    <th><i class="fas fa-actions"></i> Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Chatbot for Campus</td>
+                                    <td>Deepak R</td>
+                                    <td>2025-02-15</td>
+                                    <td><span class="status in-progress">In Progress</span></td>
+                                    <td>-</td>
+                                    <td>
+                                        <button onclick="editProject('CHAT001')" class="btn-small">Edit</button>
+                                        <button onclick="gradeProject('CHAT001')" class="btn-small">Grade</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Face Recognition Attendance</td>
+                                    <td>Sneha M</td>
+                                    <td>2025-01-20</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                    <td>A+</td>
+                                    <td>
+                                        <button onclick="viewProject('FACE001')" class="btn-small">View</button>
+                                        <button onclick="editGrade('FACE001')" class="btn-small">Edit Grade</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+
+                <!-- Access Denied View -->
+                <div id="access-denied" style="display: none;">
+                    <section class="about-dept">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
+                        <p>You do not have permission to access the projects page. Please contact your administrator.</p>
+                        <a href="index.html" class="btn-primary">Return to Home</a>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-university"></i> AIML & DS Department</h4>
+                <p>Empowering students with cutting-edge AI and Machine Learning education.</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> Quick Links</h4>
+                <ul>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-envelope"></i> Contact</h4>
+                <p>Email: aiml@college.edu</p>
+                <p>Phone: +91-98765-43210</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AIML & DS Department. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Check access and show appropriate view
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedUser = localStorage.getItem('currentUser');
+            const savedRole = localStorage.getItem('userRole');
+            
+            if (!savedUser || !savedRole) {
+                document.getElementById('access-denied').style.display = 'block';
+                return;
+            }
+            
+            const userRole = savedRole;
+            
+            if (userRole === 'student') {
+                document.getElementById('student-view').style.display = 'block';
+            } else if (userRole === 'faculty' || userRole === 'admin') {
+                document.getElementById('faculty-view').style.display = 'block';
+            } else {
+                document.getElementById('access-denied').style.display = 'block';
+            }
+        });
+
+        function viewProject(projectId) {
+            alert(`Viewing project ${projectId}`);
+        }
+
+        function createNewProject() {
+            alert('Create new project functionality');
+        }
+
+        function exportProjects() {
+            alert('Export projects functionality');
+        }
+
+        function editProject(projectId) {
+            alert(`Edit project ${projectId}`);
+        }
+
+        function gradeProject(projectId) {
+            alert(`Grade project ${projectId}`);
+        }
+
+        function editGrade(projectId) {
+            alert(`Edit grade for project ${projectId}`);
+        }
+    </script>
+</body>
+</html>

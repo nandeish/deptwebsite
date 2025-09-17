@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Directory - AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <!-- Tailwind CDN for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      .gradient-text {
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="pictures/dept_logo.png" alt="Dept Logo" class="h-10 w-10 object-contain" />
+        <h1 class="text-xl font-bold gradient-text">AIML & DS Dept</h1>
+      </div>
+      <ul class="flex gap-6 items-center">
+        <li><a href="academics.html" class="hover:text-indigo-500">Academics</a></li>
+        <li><a href="labs.html" class="hover:text-indigo-500">Labs</a></li>
+        <li><a href="projects.html" class="hover:text-indigo-500">Projects</a></li>
+        <li><a href="directory.html" class="hover:text-indigo-500">Directory</a></li>
+      </ul>
+      <div id="nav-auth" class="flex items-center gap-4 min-w-[120px] justify-end">
+        <!-- Auth buttons/user dropdown injected by JS -->
+      </div>
+    </div>
+  </nav>
+    <!-- Modern Footer -->
+    <footer class="bg-white mt-16 shadow-inner border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-2">
+          <img src="pictures/dept_logo.png" alt="Dept Logo" class="h-8 w-8 object-contain" />
+          <span class="font-semibold text-gray-700">AIML & DS Department</span>
+        </div>
+        <nav class="flex gap-6 text-sm">
+          <a href="index.html" class="hover:text-indigo-500">Home</a>
+          <a href="academics.html" class="hover:text-indigo-500">Academics</a>
+          <a href="labs.html" class="hover:text-indigo-500">Labs</a>
+          <a href="projects.html" class="hover:text-indigo-500">Projects</a>
+          <a href="directory.html" class="hover:text-indigo-500">Directory</a>
+        </nav>
+        <div class="text-xs text-gray-400">&copy; 2024 AIML & DS Dept. All rights reserved.</div>
+      </div>
+    </footer>
+              </select>
+            </div>
+            <div id="dept-group" style="display:none;">
+              <label class="block text-sm font-medium mb-1">Department</label>
+              <input type="text" id="signup-department" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" placeholder="Enter your department" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Password</label>
+              <input type="password" id="signup-password" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required placeholder="Create a password" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Confirm Password</label>
+              <input type="password" id="signup-confirmPassword" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required placeholder="Confirm your password" />
+            </div>
+            <div class="flex items-center">
+              <input type="checkbox" id="signup-terms" class="mr-2" required />
+              <label for="signup-terms" class="text-sm">I agree to the terms and conditions</label>
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 text-white font-semibold rounded-lg py-2 hover:bg-indigo-700 transition">Sign Up</button>
+          </form>
+        </div>
+      </div>
+      <style>
+        .modal-card { box-shadow: 0 8px 40px 0 rgba(0,0,0,0.18); }
+        .tab-btn { outline: none; border: none; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .tab-btn:focus { z-index: 1; }
+        @media (max-width: 500px) {
+          .modal-card { max-width: 98vw; padding: 0; }
+          .modal-card > .p-8 { padding: 1.5rem !important; }
+        }
+      </style>
+  </div>
+  <script src="js/main.js"></script>
+
+  <!-- Hero -->
+  <section class="page-hero parallax" data-parallax="0.3">
+    <div class="hero-content">
+      <h1 class="typing-effect"><i class="fas fa-address-book"></i> Department Directory</h1>
+      <p class="fade-in">Find faculty and student contacts easily.</p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main>
+    <div class="main-content-wrapper fade-in">
+      <div class="primary-content">
+    <!-- ...original footer and modal structure restored here... -->
+              <option value="Deep Learning">Deep Learning</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Artificial Intelligence">Artificial Intelligence</option>
+              <option value="Computer Vision">Computer Vision</option>
+              <option value="NLP">Natural Language Processing</option>
+            </select>
+          </div>
+
+          <!-- Faculty Table -->
+          <div class="table-container" style="overflow-x: auto; border-radius: 8px; border: 1px solid #e5e7eb;">
+            <table class="faculty-table" id="facultyTable" style="width: 100%; border-collapse: collapse; background: white;">
+              <thead style="background: #f8fafc; border-bottom: 2px solid #e5e7eb;">
+                <tr>
+                  <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Photo</th>
+                  <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Name</th>
+                  <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Designation</th>
+                  <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Specialization</th>
+                  <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Email</th>
+                  <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Phone</th>
+                  <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Office</th>
+                  <th style="padding: 1rem; text-align: center; font-weight: 600; color: #374151;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="facultyTableBody">
+                <!-- Faculty data will be populated by JavaScript -->
+              </tbody>
+            </table>
+            </div>
+          
+          <div id="noResultsMessage" style="display: none; text-align: center; padding: 2rem; font-size: 1.2rem; color: #6b7280;">
+            <i class="fas fa-search mb-2" style="font-size: 3rem; color: #d1d5db;"></i>
+            <p class="text-lg font-semibold text-gray-500">No faculty members match your search criteria.</p>
+          </div>
+        </section>
+
+        <!-- Student Directory -->
+        <section class="glass-panel">
+          <h2><i class="fas fa-user-graduate"></i> Student Directory</h2>
+          <div class="directory-controls" style="margin-bottom: 2rem; display: flex; gap: 1rem; align-items: center;">
+            <input type="text" id="studentSearch" placeholder="Search students..." class="search-input" style="flex-grow: 1; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #e5e7eb; font-size: 1rem;">
+            <select id="yearFilter" class="filter-select" style="padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #e5e7eb; font-size: 1rem;">
+              <option value="">All Years</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+            </select>
+            </div>
+          <table class="glow-table">
+              <!-- Photo removed -->
+              <h3 class="text-xl font-bold gradient-text mb-1">Dr DEBARKA MUKHOPADHYAY</h3>
+              <p class="font-semibold text-indigo-700 mb-1">Professor</p>
+              <p class="flex items-center gap-2 text-gray-700 mb-1"><i class="fas fa-envelope"></i> <span class="font-mono">debarka.m@college.edu</span></p>
+              <p class="flex items-center gap-2 text-gray-700"><i class="fas fa-phone"></i> <span class="font-mono">+91-98765-10012</span></p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <!-- Photo removed -->
+              <h3 class="text-xl font-bold gradient-text mb-1">Dr DIVYA VETRIVEERAN</h3>
+              <p class="font-semibold text-indigo-700 mb-1">Assistant Professor</p>
+              <p class="flex items-center gap-2 text-gray-700 mb-1"><i class="fas fa-envelope"></i> <span class="font-mono">divya.v@college.edu</span></p>
+              <p class="flex items-center gap-2 text-gray-700"><i class="fas fa-phone"></i> <span class="font-mono">+91-98765-10013</span></p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <!-- Photo removed -->
+              <h3 class="text-xl font-bold gradient-text mb-1">Dr GNANA PRAKASI O S</h3>
+              <p class="font-semibold text-indigo-700 mb-1">Assistant Professor</p>
+              <p class="flex items-center gap-2 text-gray-700 mb-1"><i class="fas fa-envelope"></i> <span class="font-mono">gnana.os@college.edu</span></p>
+              <p class="flex items-center gap-2 text-gray-700"><i class="fas fa-phone"></i> <span class="font-mono">+91-98765-10014</span></p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <!-- Photo removed -->
+              <h3 class="text-xl font-bold gradient-text mb-1">Dr JANANI V S</h3>
+              <p class="font-semibold text-indigo-700 mb-1">Assistant Professor</p>
+              <p class="flex items-center gap-2 text-gray-700 mb-1"><i class="fas fa-envelope"></i> <span class="font-mono">janani.vs@college.edu</span></p>
+              <p class="flex items-center gap-2 text-gray-700"><i class="fas fa-phone"></i> <span class="font-mono">+91-98765-10015</span></p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <!-- Photo removed -->
+              <h3 class="text-xl font-bold gradient-text mb-1">Dr JENO LOVESUM S P</h3>
+              <p class="font-semibold text-indigo-700 mb-1">Assistant Professor</p>
+              <p class="flex items-center gap-2 text-gray-700 mb-1"><i class="fas fa-envelope"></i> <span class="font-mono">jeno.sp@college.edu</span></p>
+              <p class="flex items-center gap-2 text-gray-700"><i class="fas fa-phone"></i> <span class="font-mono">+91-98765-10016</span></p>
+            </div>
+            <div class="profile-card" data-specialization="Professor">
+              <!-- Photo removed -->
+              <h3 class="text-xl font-bold gradient-text mb-1">Dr KUKATLAPALLI PRADEEP KUMAR</h3>
+              <p class="font-semibold text-indigo-700 mb-1">Professor</p>
+              <p class="flex items-center gap-2 text-gray-700 mb-1"><i class="fas fa-envelope"></i> <span class="font-mono">pradeep.k@college.edu</span></p>
+              <p class="flex items-center gap-2 text-gray-700"><i class="fas fa-phone"></i> <span class="font-mono">+91-98765-10017</span></p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr MANIKANDAKUMAR M"/>
+              <h3>Dr MANIKANDAKUMAR M</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> manikandakumar.m@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10018</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr MANJUNATHA SWAMY C"/>
+              <h3>Dr MANJUNATHA SWAMY C</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> manjunatha.c@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10019</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr MARY ANITA E A"/>
+              <h3>Dr MARY ANITA E A</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> mary.ea@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10020</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr MARY JASMINE E"/>
+              <h3>Dr MARY JASMINE E</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> mary.je@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10021</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr MAUSUMI GOSWAMI"/>
+              <h3>Dr MAUSUMI GOSWAMI</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> mausumi.g@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10022</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr MELBIN J REENA"/>
+              <h3>Dr MELBIN J REENA</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> melbin.r@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10023</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr MICHAEL MOSES T"/>
+              <h3>Dr MICHAEL MOSES T</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> michael.t@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10024</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr NEETHU P S"/>
+              <h3>Dr NEETHU P S</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> neethu.ps@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10025</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr POONGODI C"/>
+              <h3>Dr POONGODI C</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> poongodi.c@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10026</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr RAGHAVENDRA S"/>
+              <h3>Dr RAGHAVENDRA S</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> raghavendra.s@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10027</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr RAJKUMAR RAJAVEL"/>
+              <h3>Dr RAJKUMAR RAJAVEL</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> rajkumar.r@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10028</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr REKHA V"/>
+              <h3>Dr REKHA V</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> rekha.v@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10029</p>
+            </div>
+            <div class="profile-card" data-specialization="Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr SAGAYA ARULMARY SOLOMON AROCKIA DOSS"/>
+              <h3>Dr SAGAYA ARULMARY SOLOMON AROCKIA DOSS</h3>
+              <p>Professor</p>
+              <p><i class="fas fa-envelope"></i> sagaya.d@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10030</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr SANDEEP KUMAR"/>
+              <h3>Dr SANDEEP KUMAR</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> sandeep.k@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10031</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="SANTHRUPTH B C"/>
+              <h3>SANTHRUPTH B C</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> santhrupth.bc@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10032</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr SHIJU GEORGE"/>
+              <h3>Dr SHIJU GEORGE</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> shiju.g@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10033</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr SUJATHA A K"/>
+              <h3>Dr SUJATHA A K</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> sujatha.ak@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10034</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="SWATI RAJ"/>
+              <h3>SWATI RAJ</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> swati.r@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10035</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="VIGNESHWARAN T"/>
+              <h3>VIGNESHWARAN T</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> vigneshwaran.t@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10036</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr VINODHA D"/>
+              <h3>Dr VINODHA D</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> vinodha.d@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10037</p>
+            </div>
+            <div class="profile-card" data-specialization="Assistant Professor">
+              <img src="pictures/faculty_placeholder.png" alt="Dr XAVIER C"/>
+              <h3>Dr XAVIER C</h3>
+              <p>Assistant Professor</p>
+              <p><i class="fas fa-envelope"></i> xavier.c@college.edu</p>
+              <p><i class="fas fa-phone"></i> +91-98765-10038</p>
+            </div>
+          </div>
+          <div id="noResultsMessage" style="display: none; text-align: center; padding: 2rem; font-size: 1.2rem;">
+            <p>No faculty members match your criteria.</p>
+          </div>
+        </section>
+
+        <!-- Student Directory -->
+        <section class="glass-panel">
+          <h2><i class="fas fa-user-graduate"></i> Students</h2>
+          <table class="glow-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Email</th>
+                <th>Phone</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Ananya Singh</td><td>STU001</td><td>ananya@college.edu</td><td>+91-90000-11111</td></tr>
+              <tr><td>Rohit Verma</td><td>STU002</td><td>rohit@college.edu</td><td>+91-90000-11112</td></tr>
+              <tr><td>Sneha Iyer</td><td>STU003</td><td>sneha@college.edu</td><td>+91-90000-11113</td></tr>
+              <tr><td>Karan Mehta</td><td>STU004</td><td>karan@college.edu</td><td>+91-90000-11114</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-16">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <h4 class="text-xl font-bold gradient-text mb-3">
+            AIML & DS Department
+          </h4>
+          <p>
+            Empowering students with cutting-edge AI and Machine Learning
+            education for tomorrow&apos;s challenges.
+          </p>
+          <img
+            src="pictures/campus.jpg"
+            alt="Campus"
+            class="mt-4 rounded-lg w-full h-32 object-cover"
+          />
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-3">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="academics.html" class="hover:text-white">Academics</a></li>
+            <li><a href="labs.html" class="hover:text-white">Labs</a></li>
+            <li><a href="projects.html" class="hover:text-white">Projects</a></li>
+            <li><a href="directory.html" class="hover:text-white">Directory</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-3">Contact Us</h4>
+          <ul class="space-y-2">
+            <li>📧 aiml@college.edu</li>
+            <li>📞 +91-98765-43210</li>
+            <li>📍 Campus Building A, Floor 3</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 py-6 text-center text-sm">
+        &copy; 2025 AIML & DS Department. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Modal tab switching and trigger logic
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabLogin = document.getElementById('tab-login');
+      const tabSignup = document.getElementById('tab-signup');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const loginModal = document.getElementById('login-modal');
+      const closeModal = document.getElementById('close-login-modal');
+      // Ensure modal is hidden by default
+      if (loginModal) loginModal.classList.add('hidden');
+
+      // Open modal and switch tab
+      function openModal(tab) {
+        loginModal.classList.remove('hidden');
+        if (tab === 'signup') {
+          tabSignup.click();
+        } else {
+          tabLogin.click();
+        }
+      }
+      // Attach to nav buttons
+      setTimeout(() => {
+        const navLogin = document.getElementById('open-login-modal');
+        const navSignup = document.querySelector('a[href="signup.html"]');
+        if (navLogin) navLogin.onclick = () => openModal('login');
+        if (navSignup) navSignup.onclick = (e) => { e.preventDefault(); openModal('signup'); };
+      }, 100);
+
+      // Close modal
+      if (closeModal) closeModal.onclick = () => loginModal.classList.add('hidden');
+
+      // Tab switching
+      if (tabLogin && tabSignup && loginForm && signupForm) {
+        tabLogin.onclick = function() {
+          tabLogin.classList.add('bg-indigo-600','text-white');
+          tabLogin.classList.remove('bg-gray-50','text-indigo-600');
+          tabSignup.classList.remove('bg-indigo-600','text-white');
+          tabSignup.classList.add('bg-gray-50','text-indigo-600');
+          loginForm.classList.remove('hidden');
+          signupForm.classList.add('hidden');
+        };
+        tabSignup.onclick = function() {
+          tabSignup.classList.add('bg-indigo-600','text-white');
+          tabSignup.classList.remove('bg-gray-50','text-indigo-600');
+          tabLogin.classList.remove('bg-indigo-600','text-white');
+          tabLogin.classList.add('bg-gray-50','text-indigo-600');
+          signupForm.classList.remove('hidden');
+          loginForm.classList.add('hidden');
+        };
+      }
+      // Signup form handler
+      // Show/hide department field based on role (always active)
+      const signupRole = document.getElementById('signup-role');
+      const deptGroup = document.getElementById('dept-group');
+      function updateDeptField() {
+        const deptInput = document.getElementById('signup-department');
+        if (signupRole.value === 'student' || signupRole.value === 'faculty') {
+          deptGroup.style.display = '';
+          deptInput.setAttribute('required', 'required');
+        } else {
+          deptGroup.style.display = 'none';
+          deptInput.removeAttribute('required');
+          deptInput.value = '';
+        }
+      }
+      if (signupRole && deptGroup) {
+        signupRole.addEventListener('change', updateDeptField);
+        // Show/hide on initial load
+        updateDeptField();
+      }
+
+      if (signupForm) {
+        signupForm.onsubmit = async function(e) {
+          e.preventDefault();
+          const name = document.getElementById('signup-fullName').value.trim();
+          const email = document.getElementById('signup-email').value.trim();
+          const role = document.getElementById('signup-role').value;
+          const password = document.getElementById('signup-password').value;
+          const confirmPassword = document.getElementById('signup-confirmPassword').value;
+          let department = '';
+          if (password !== confirmPassword) {
+            alert('Passwords do not match.');
+            return;
+          }
+          const terms = document.getElementById('signup-terms').checked;
+          if (!terms) {
+            alert('You must agree to the terms and conditions.');
+            return;
+          }
+          // Department required for student/faculty
+          if (role === 'student' || role === 'faculty') {
+            department = document.getElementById('signup-department').value.trim();
+            if (!department) {
+              alert('Please enter your department.');
+              return;
+            }
+          } else {
+            department = null;
+            // Also clear the field visually
+            const deptInput = document.getElementById('signup-department');
+            if (deptInput) deptInput.value = '';
+          }
+          try {
+            const payload = { name, email, password, role };
+            if (role === 'student' || role === 'faculty') payload.department = department;
+            if (role === 'admin') payload.department = null;
+            const res = await fetch('/api/auth/signup', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (res.ok) {
+              alert('Signup successful! You can now log in.');
+              tabLogin.click();
+            } else {
+              let msg = 'Signup failed.';
+              if (data && data.error) msg += '\n' + data.error;
+              if (data && data.details) msg += '\n' + data.details;
+              alert(msg);
+            }
+          } catch (err) {
+            alert('Signup failed. Please try again.');
+          }
+        };
+      }
+
+      // Faculty data
+      const facultyData = [
+        { name: "Dr ALPHA VIJAYAN", designation: "Professor", specialization: "Machine Learning", email: "alpha.v@college.edu", phone: "+91-98765-10001", office: "Room 101" },
+        { name: "Dr AMBILY BALARAM", designation: "Assistant Professor", specialization: "Deep Learning", email: "ambily.b@college.edu", phone: "+91-98765-10002", office: "Room 102" },
+        { name: "AMOS BORTIEW", designation: "Assistant Professor", specialization: "Data Science", email: "amos.b@college.edu", phone: "+91-98765-10003", office: "Room 103" },
+        { name: "Dr ANCY NIDHIN P R", designation: "Associate Professor", specialization: "Artificial Intelligence", email: "ancy.pr@college.edu", phone: "+91-98765-10004", office: "Room 104" },
+        { name: "ARUL V", designation: "Assistant Professor", specialization: "Computer Vision", email: "arul.v@college.edu", phone: "+91-98765-10005", office: "Room 105" },
+        { name: "Dr ARUNA S K", designation: "Assistant Professor", specialization: "NLP", email: "aruna.sk@college.edu", phone: "+91-98765-10006", office: "Room 106" },
+        { name: "ATHULYA S", designation: "Assistant Professor", specialization: "Machine Learning", email: "athulya.s@college.edu", phone: "+91-98765-10007", office: "Room 107" },
+        { name: "Dr BABU KUMAR S", designation: "Professor", specialization: "Deep Learning", email: "babu.s@college.edu", phone: "+91-98765-10008", office: "Room 108" },
+        { name: "Dr BIJEESH T V", designation: "Assistant Professor", specialization: "Data Science", email: "bijeesh.tv@college.edu", phone: "+91-98765-10009", office: "Room 109" },
+        { name: "CHAITRA P C", designation: "Assistant Professor", specialization: "Artificial Intelligence", email: "chaitra.pc@college.edu", phone: "+91-98765-10010", office: "Room 110" },
+        { name: "CYNTHIA C", designation: "Assistant Professor", specialization: "Computer Vision", email: "cynthia.c@college.edu", phone: "+91-98765-10011", office: "Room 111" },
+        { name: "Dr DEBARKA MUKHOPADHYAY", designation: "Professor", specialization: "NLP", email: "debarka.m@college.edu", phone: "+91-98765-10012", office: "Room 112" },
+        { name: "Dr DIVYA VETRIVEERAN", designation: "Assistant Professor", specialization: "Machine Learning", email: "divya.v@college.edu", phone: "+91-98765-10013", office: "Room 113" },
+        { name: "Dr GNANA PRAKASI O S", designation: "Assistant Professor", specialization: "Deep Learning", email: "gnana.os@college.edu", phone: "+91-98765-10014", office: "Room 114" },
+        { name: "Dr JANANI V S", designation: "Assistant Professor", specialization: "Data Science", email: "janani.vs@college.edu", phone: "+91-98765-10015", office: "Room 115" },
+        { name: "Dr JENO LOVESUM S P", designation: "Assistant Professor", specialization: "Artificial Intelligence", email: "jeno.sp@college.edu", phone: "+91-98765-10016", office: "Room 116" },
+        { name: "Dr KUKATLAPALLI PRADEEP KUMAR", designation: "Professor", specialization: "Computer Vision", email: "pradeep.k@college.edu", phone: "+91-98765-10017", office: "Room 117" },
+        { name: "Dr MANIKANDAKUMAR M", designation: "Assistant Professor", specialization: "NLP", email: "manikandakumar.m@college.edu", phone: "+91-98765-10018", office: "Room 118" },
+        { name: "Dr MANJUNATHA SWAMY C", designation: "Assistant Professor", specialization: "Machine Learning", email: "manjunatha.c@college.edu", phone: "+91-98765-10019", office: "Room 119" },
+        { name: "Dr MARY ANITA E A", designation: "Assistant Professor", specialization: "Deep Learning", email: "mary.ea@college.edu", phone: "+91-98765-10020", office: "Room 120" },
+        { name: "Dr MARY JASMINE E", designation: "Assistant Professor", specialization: "Data Science", email: "mary.je@college.edu", phone: "+91-98765-10021", office: "Room 121" },
+        { name: "Dr MAUSUMI GOSWAMI", designation: "Assistant Professor", specialization: "Artificial Intelligence", email: "mausumi.g@college.edu", phone: "+91-98765-10022", office: "Room 122" },
+        { name: "Dr MELBIN J REENA", designation: "Assistant Professor", specialization: "Computer Vision", email: "melbin.r@college.edu", phone: "+91-98765-10023", office: "Room 123" },
+        { name: "Dr MICHAEL MOSES T", designation: "Assistant Professor", specialization: "NLP", email: "michael.t@college.edu", phone: "+91-98765-10024", office: "Room 124" },
+        { name: "Dr NEETHU P S", designation: "Assistant Professor", specialization: "Machine Learning", email: "neethu.ps@college.edu", phone: "+91-98765-10025", office: "Room 125" },
+        { name: "Dr POONGODI C", designation: "Assistant Professor", specialization: "Deep Learning", email: "poongodi.c@college.edu", phone: "+91-98765-10026", office: "Room 126" },
+        { name: "Dr RAGHAVENDRA S", designation: "Assistant Professor", specialization: "Data Science", email: "raghavendra.s@college.edu", phone: "+91-98765-10027", office: "Room 127" },
+        { name: "Dr RAJKUMAR RAJAVEL", designation: "Assistant Professor", specialization: "Artificial Intelligence", email: "rajkumar.r@college.edu", phone: "+91-98765-10028", office: "Room 128" },
+        { name: "Dr REKHA V", designation: "Assistant Professor", specialization: "Computer Vision", email: "rekha.v@college.edu", phone: "+91-98765-10029", office: "Room 129" },
+        { name: "Dr SAGAYA ARULMARY SOLOMON AROCKIA DOSS", designation: "Professor", specialization: "NLP", email: "sagaya.d@college.edu", phone: "+91-98765-10030", office: "Room 130" },
+        { name: "Dr SANDEEP KUMAR", designation: "Assistant Professor", specialization: "Machine Learning", email: "sandeep.k@college.edu", phone: "+91-98765-10031", office: "Room 131" },
+        { name: "SANTHRUPTH B C", designation: "Assistant Professor", specialization: "Deep Learning", email: "santhrupth.bc@college.edu", phone: "+91-98765-10032", office: "Room 132" },
+        { name: "Dr SHIJU GEORGE", designation: "Assistant Professor", specialization: "Data Science", email: "shiju.g@college.edu", phone: "+91-98765-10033", office: "Room 133" },
+        { name: "Dr SUJATHA A K", designation: "Assistant Professor", specialization: "Artificial Intelligence", email: "sujatha.ak@college.edu", phone: "+91-98765-10034", office: "Room 134" },
+        { name: "SWATI RAJ", designation: "Assistant Professor", specialization: "Computer Vision", email: "swati.r@college.edu", phone: "+91-98765-10035", office: "Room 135" },
+        { name: "VIGNESHWARAN T", designation: "Assistant Professor", specialization: "NLP", email: "vigneshwaran.t@college.edu", phone: "+91-98765-10036", office: "Room 136" },
+        { name: "Dr VINODHA D", designation: "Assistant Professor", specialization: "Machine Learning", email: "vinodha.d@college.edu", phone: "+91-98765-10037", office: "Room 137" },
+        { name: "Dr XAVIER C", designation: "Assistant Professor", specialization: "Deep Learning", email: "xavier.c@college.edu", phone: "+91-98765-10038", office: "Room 138" }
+      ];
+
+      // Directory specific functionality
+      const searchInput = document.getElementById('facultySearch');
+      const designationFilter = document.getElementById('designationFilter');
+      const specializationFilter = document.getElementById('specializationFilter');
+      const facultyTableBody = document.getElementById('facultyTableBody');
+      const noResultsMessage = document.getElementById('noResultsMessage');
+
+      // Populate faculty table
+      function populateFacultyTable(facultyList = facultyData) {
+        facultyTableBody.innerHTML = '';
+        
+        if (facultyList.length === 0) {
+          noResultsMessage.style.display = 'block';
+          return;
+        }
+
+        noResultsMessage.style.display = 'none';
+        
+        facultyList.forEach((faculty, index) => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>
+              <img src="pictures/faculty_placeholder.png" alt="${faculty.name}" class="faculty-photo">
+            </td>
+            <td>
+              <div class="faculty-name">${faculty.name}</div>
+            </td>
+            <td>
+              <div class="faculty-designation">${faculty.designation}</div>
+            </td>
+            <td>
+              <div class="faculty-specialization">${faculty.specialization}</div>
+            </td>
+            <td>
+              <a href="mailto:${faculty.email}" class="faculty-email">${faculty.email}</a>
+            </td>
+            <td>
+              <div class="faculty-phone">${faculty.phone}</div>
+            </td>
+            <td>
+              <div class="faculty-office">${faculty.office}</div>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button class="action-btn primary" onclick="viewFaculty(${index})" title="View Profile">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="action-btn secondary" onclick="contactFaculty('${faculty.email}')" title="Send Email">
+                  <i class="fas fa-envelope"></i>
+                </button>
+              </div>
+            </td>
+          `;
+          facultyTableBody.appendChild(row);
+        });
+      }
+
+      // Filter faculty
+      function filterFaculty() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedDesignation = designationFilter.value;
+        const selectedSpecialization = specializationFilter.value;
+
+        const filteredFaculty = facultyData.filter(faculty => {
+          const matchesSearch = faculty.name.toLowerCase().includes(searchTerm) ||
+                              faculty.specialization.toLowerCase().includes(searchTerm) ||
+                              faculty.email.toLowerCase().includes(searchTerm);
+          const matchesDesignation = !selectedDesignation || faculty.designation === selectedDesignation;
+          const matchesSpecialization = !selectedSpecialization || faculty.specialization === selectedSpecialization;
+
+          return matchesSearch && matchesDesignation && matchesSpecialization;
+        });
+
+        populateFacultyTable(filteredFaculty);
+      }
+
+      // Action functions
+      window.viewFaculty = function(index) {
+        const faculty = facultyData[index];
+        alert(`Viewing profile for ${faculty.name}\nDesignation: ${faculty.designation}\nSpecialization: ${faculty.specialization}`);
+      };
+
+      window.contactFaculty = function(email) {
+        window.location.href = `mailto:${email}`;
+      };
+
+      // Initialize
+      populateFacultyTable();
+      
+      // Add event listeners
+      if (searchInput) searchInput.addEventListener('input', filterFaculty);
+      if (designationFilter) designationFilter.addEventListener('change', filterFaculty);
+      if (specializationFilter) specializationFilter.addEventListener('change', filterFaculty);
+    });
+  </script>
+</body>
+</html>

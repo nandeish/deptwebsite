@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Tailwind CDN for modern design (optional but recommended) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      .gradient-text {
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .program-card:hover img {
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold gradient-text">AIML & DS Dept</h1>
+        <ul class="hidden md:flex gap-6">
+          <li><a href="academics.html" class="hover:text-indigo-500 transition-colors duration-300">Academics</a></li>
+          <li><a href="labs.html" class="hover:text-indigo-500 transition-colors duration-300">Labs</a></li>
+          <li><a href="projects.html" class="hover:text-indigo-500 transition-colors duration-300">Projects</a></li>
+          <li><a href="directory.html" class="hover:text-indigo-500 transition-colors duration-300">Directory</a></li>
+        </ul>
+        <div class="flex gap-2">
+          <button id="authBtn" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all duration-300 transform hover:scale-105 shadow-md">
+            Login / Sign Up
+          </button>
+          <!-- Mobile menu button -->
+          <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-600 hover:text-indigo-500">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+        <ul class="px-4 py-2 space-y-2">
+          <li><a href="academics.html" class="block py-2 hover:text-indigo-500 transition-colors duration-300">Academics</a></li>
+          <li><a href="labs.html" class="block py-2 hover:text-indigo-500 transition-colors duration-300">Labs</a></li>
+          <li><a href="projects.html" class="block py-2 hover:text-indigo-500 transition-colors duration-300">Projects</a></li>
+          <li><a href="directory.html" class="block py-2 hover:text-indigo-500 transition-colors duration-300">Directory</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <!-- Auth Modal (Login/Signup) -->
+    <div id="authModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+      <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-8 relative">
+        <button id="closeAuth" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">&times;</button>
+        <div id="loginForm" class="">
+          <h2 class="text-2xl font-bold mb-4 text-indigo-600">Login</h2>
+          <form>
+            <div class="mb-4">
+              <label class="block mb-1 font-semibold">Email</label>
+              <input type="email" class="w-full px-3 py-2 border rounded" required />
+            </div>
+            <div class="mb-4">
+              <label class="block mb-1 font-semibold">Password</label>
+              <input type="password" class="w-full px-3 py-2 border rounded" required />
+            </div>
+            <button type="submit" class="w-full py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition">Login</button>
+          </form>
+          <p class="mt-4 text-sm text-center">Don't have an account? <button id="showSignup" class="text-pink-600 hover:underline">Sign Up</button></p>
+        </div>
+        <div id="signupForm" class="hidden">
+          <h2 class="text-2xl font-bold mb-4 text-pink-600">Sign Up</h2>
+          <form>
+            <div class="mb-4">
+              <label class="block mb-1 font-semibold">Name</label>
+              <input type="text" class="w-full px-3 py-2 border rounded" required />
+            </div>
+            <div class="mb-4">
+              <label class="block mb-1 font-semibold">Email</label>
+              <input type="email" class="w-full px-3 py-2 border rounded" required />
+            </div>
+            <div class="mb-4">
+              <label class="block mb-1 font-semibold">Password</label>
+              <input type="password" class="w-full px-3 py-2 border rounded" required />
+            </div>
+            <button type="submit" class="w-full py-2 bg-pink-600 text-white rounded hover:bg-pink-700 transition">Sign Up</button>
+          </form>
+          <p class="mt-4 text-sm text-center">Already have an account? <button id="showLogin" class="text-indigo-600 hover:underline">Login</button></p>
+        </div>
+      </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <!-- Background Video -->
+      <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+        <source src="pictures/campus video.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-black bg-opacity-50 z-10"></div>
+      
+      <!-- Hero Content -->
+      <div class="relative z-20 text-center text-white max-w-4xl mx-auto px-6">
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            Welcome to the <span class="gradient-text">Future of Tech</span>
+          </h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
+          Department of AI, Machine Learning & Data Science — empowering students for tomorrow's challenges with cutting-edge education and research.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#programs" class="px-8 py-4 bg-indigo-600 text-white font-semibold rounded-lg shadow-lg hover:bg-indigo-700 transition-all duration-300 transform hover:scale-105">
+            Explore Programs
+          </a>
+          <a href="academics.html" class="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-gray-900 transition-all duration-300">
+            Learn More
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Department Overview Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-600 rounded-full px-6 py-3 text-sm font-medium mb-6">
+            🎯 Department Overview
+          </span>
+          <h2 class="text-4xl md:text-6xl font-bold mb-6">
+            <span class="gradient-text">About</span> Our Department
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Discover our comprehensive approach to AI, ML, and Data Science education
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h3 class="text-2xl font-bold mb-6 text-gray-900">Leading the Future of Technology</h3>
+            <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+              The Department of Artificial Intelligence (AI), Machine Learning (ML) and Data Science (DS) is dedicated to advancing cutting-edge technologies that are shaping the future. We offer comprehensive programs that equip students with strong theoretical foundations and practical skills in areas such as Artificial Intelligence, Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Data Analytics, and Intelligent Systems.
+            </p>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+              Our curriculum is designed to meet industry demands and foster innovation, creativity, and critical thinking. With experienced faculty, modern laboratories, and industry collaborations, we provide a rich learning environment for research and development.
+            </p>
+            
+            <!-- Key Features -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                  <i class="fas fa-laptop-code text-indigo-600 text-sm"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">High-Performance Computing</h4>
+                  <p class="text-sm text-gray-600">GPU labs with cloud platform access</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                  <i class="fas fa-industry text-indigo-600 text-sm"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">Industry Partnerships</h4>
+                  <p class="text-sm text-gray-600">Collaborations with leading tech companies</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                  <i class="fas fa-graduation-cap text-indigo-600 text-sm"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">Research Excellence</h4>
+                  <p class="text-sm text-gray-600">Active research in cutting-edge AI</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                  <i class="fas fa-briefcase text-indigo-600 text-sm"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">Strong Placements</h4>
+                  <p class="text-sm text-gray-600">Excellent career support and guidance</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative">
+            <img src="pictures/cs_fill.jpg" alt="Department Overview" class="rounded-2xl shadow-2xl w-full h-96 object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-2xl"></div>
+            <div class="absolute bottom-6 left-6 text-white">
+              <h4 class="text-xl font-bold mb-2">Modern Infrastructure</h4>
+              <p class="text-sm opacity-90">State-of-the-art labs and facilities</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Carousel Section -->
+    <section class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-600 rounded-full px-6 py-3 text-sm font-medium mb-6">
+            🏫 Campus Life
+          </span>
+          <h2 class="text-4xl md:text-6xl font-bold mb-6">
+            <span class="gradient-text">Campus Life</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Experience our vibrant campus community and state-of-the-art facilities
+          </p>
+        </div>
+        
+        <div class="relative max-w-5xl mx-auto">
+          <div id="carouselImages" class="relative overflow-hidden rounded-2xl shadow-2xl h-96">
+            <img src="pictures/banner.jpg" class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:1;" alt="Banner" />
+            <img src="pictures/campus_pic.jpg" class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:0;" alt="Campus" />
+            <img src="pictures/chris-building.jpg" class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:0;" alt="Building" />
+            <img src="pictures/DSC00604.jpeg" class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:0;" alt="Event" />
+            <img src="pictures/DSC00909.jpeg" class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:0;" alt="Students" />
+          </div>
+          <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-90 rounded-full p-3 shadow-lg hover:bg-opacity-100 transition-all duration-300 transform hover:scale-110">
+            <i class="fas fa-chevron-left text-gray-700"></i>
+          </button>
+          <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-90 rounded-full p-3 shadow-lg hover:bg-opacity-100 transition-all duration-300 transform hover:scale-110">
+            <i class="fas fa-chevron-right text-gray-700"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-600 rounded-full px-6 py-3 text-sm font-medium mb-6">
+            🎓 Academic Excellence
+          </span>
+          <h2 class="text-4xl md:text-6xl font-bold mb-6">
+            <span class="gradient-text">Programs</span> Offered
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Choose from our cutting-edge programs designed to prepare you for the future of technology and innovation
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+          <!-- Program 1 -->
+          <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+            <div class="relative overflow-hidden">
+              <img src="pictures/DSC00625.jpeg" alt="AI ML" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute top-4 right-4">
+                <span class="px-3 py-1 bg-indigo-600 text-white rounded-full text-sm font-medium">Undergraduate</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3 text-gray-900">BTech in Artificial Intelligence & Machine Learning</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Strong foundation in AI, ML, deep learning, and data-driven technologies, preparing students for cutting-edge industries.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-sm font-medium">4 Years</span>
+                <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium">150+ Students</span>
+              </div>
+            </div>
+          </div>
+          <!-- Program 2 -->
+          <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+            <div class="relative overflow-hidden">
+              <img src="pictures/DSC00639.jpeg" alt="Data Science" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute top-4 right-4">
+                <span class="px-3 py-1 bg-indigo-600 text-white rounded-full text-sm font-medium">Undergraduate</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3 text-gray-900">BTech in CSE (Specialization in Data Science)</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Focus on data science, big data analytics, and statistical modeling for careers in data-driven organizations.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-sm font-medium">4 Years</span>
+                <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium">120+ Students</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Program 3 -->
+          <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+            <div class="relative overflow-hidden">
+              <img src="pictures/DSC00718.jpeg" alt="CSE AIML" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute top-4 right-4">
+                <span class="px-3 py-1 bg-indigo-600 text-white rounded-full text-sm font-medium">Undergraduate</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3 text-gray-900">BTech in CSE (Specialization in AIML)</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Combines computer science fundamentals with advanced AI and ML concepts for intelligent systems development.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-sm font-medium">4 Years</span>
+                <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium">180+ Students</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Program 4 -->
+          <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+            <div class="relative overflow-hidden">
+              <img src="pictures/DSC00909.jpeg" alt="MTech DS" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute top-4 right-4">
+                <span class="px-3 py-1 bg-purple-600 text-white rounded-full text-sm font-medium">Postgraduate</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3 text-gray-900">MTech in Data Science</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                A postgraduate programme focused on advanced data analytics, machine learning, and research leadership.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-sm font-medium">2 Years</span>
+                <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium">60+ Students</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOD Message Section -->
+    <section class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-600 rounded-full px-6 py-3 text-sm font-medium mb-6">
+            👨‍💼 Message from HOD
+          </span>
+          <h2 class="text-4xl md:text-6xl font-bold mb-6">
+            <span class="gradient-text">Leadership</span> Message
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Hear from our Head of Department about our vision and commitment to excellence
+          </p>
+        </div>
+        
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-8">
+              <!-- HOD Photo -->
+              <div class="lg:col-span-1 flex justify-center">
+                <div class="relative">
+                  <img src="pictures/hod.jpg" alt="Dr. Michael Moses T - HOD" class="w-64 h-64 rounded-2xl object-cover shadow-lg" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl"></div>
+                </div>
+              </div>
+              
+              <!-- HOD Message -->
+              <div class="lg:col-span-2">
+                <div class="mb-6">
+                  <h3 class="text-2xl font-bold text-gray-900 mb-2">Dr. Michael Moses T</h3>
+                  <p class="text-lg text-indigo-600 font-semibold mb-1">Head of Department</p>
+                  <p class="text-gray-600">AI, ML & Data Science Department</p>
+                  <a href="mailto:hod.aiml@christuniversity.in" class="text-indigo-600 hover:text-indigo-700 transition-colors duration-300">
+                    <i class="fas fa-envelope mr-2"></i>hod.aiml@christuniversity.in
+                  </a>
+                </div>
+                
+                <div class="prose prose-lg max-w-none">
+                  <p class="text-gray-700 leading-relaxed mb-4">
+                    We are at the vanguard of a technological revolution in which data-driven solutions and intelligent systems are reshaping every industry. At our Department of AIML & DS, we are dedicated to fostering the next wave of researchers, innovators and ethical AI experts who can develop significant answers to pressing problems.
+                  </p>
+                  <p class="text-gray-700 leading-relaxed mb-4">
+                    Academic rigour and experiential learning are integrated in our department. Our students participate in project-based learning, research, industry collaboration and internships as part of a comprehensive curriculum that is tailored to stay up with global advancements.
+                  </p>
+                  <p class="text-gray-700 leading-relaxed">
+                    We place a strong emphasis on holistic education, which promotes societal impact, interdisciplinary learning, and critical thinking. As we expand, we want to establish ourselves as a centre for innovation and teaching in the fields of artificial intelligence, machine learning and data science.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-600 rounded-full px-6 py-3 text-sm font-medium mb-6">
+            🎯 Our Foundation
+          </span>
+          <h2 class="text-4xl md:text-6xl font-bold mb-6">
+            <span class="gradient-text">Vision</span> & Mission
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Our guiding principles that drive innovation and excellence in AI education
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Vision -->
+          <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-6">
+              <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-eye text-white text-xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900">Vision</h3>
+            </div>
+            <p class="text-lg text-gray-700 leading-relaxed">
+              To excel in human-centred AI and data-driven innovation through ethical research, societal well-being, and transformative collaborations.
+            </p>
+          </div>
+          
+          <!-- Mission -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-6">
+              <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-bullseye text-white text-xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900">Mission</h3>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-start space-x-3">
+                <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <span class="text-white text-xs font-bold">1</span>
+                </div>
+                <p class="text-gray-700">Empowering individuals to ethically harness data and AI through accessible and value-driven curriculum.</p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <span class="text-white text-xs font-bold">2</span>
+                </div>
+                <p class="text-gray-700">Foster a dynamic research environment that advances innovative and impactful solutions for the betterment of global well-being.</p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <span class="text-white text-xs font-bold">3</span>
+                </div>
+                <p class="text-gray-700">Innovate scientific knowledge and Entrepreneurship through academia and Industry collaborations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Department Statistics Section -->
+    <section class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-600 rounded-full px-6 py-3 text-sm font-medium mb-6">
+            📊 Department Statistics
+          </span>
+          <h2 class="text-4xl md:text-6xl font-bold mb-6">
+            <span class="gradient-text">By the</span> Numbers
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Key metrics that showcase our department's growth and impact
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <!-- Faculty Count -->
+          <div class="text-center">
+            <div class="w-20 h-20 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-chalkboard-teacher text-white text-2xl"></i>
+            </div>
+            <div class="text-4xl font-bold text-gray-900 mb-2">25+</div>
+            <div class="text-gray-600 font-medium">Expert Faculty</div>
+          </div>
+          
+          <!-- Student Count -->
+          <div class="text-center">
+            <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-users text-white text-2xl"></i>
+            </div>
+            <div class="text-4xl font-bold text-gray-900 mb-2">500+</div>
+            <div class="text-gray-600 font-medium">Active Students</div>
+          </div>
+          
+          <!-- Programs -->
+          <div class="text-center">
+            <div class="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-graduation-cap text-white text-2xl"></i>
+            </div>
+            <div class="text-4xl font-bold text-gray-900 mb-2">4</div>
+            <div class="text-gray-600 font-medium">Programs Offered</div>
+          </div>
+          
+          <!-- Research Papers -->
+          <div class="text-center">
+            <div class="w-20 h-20 bg-pink-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-file-alt text-white text-2xl"></i>
+            </div>
+            <div class="text-4xl font-bold text-gray-900 mb-2">50+</div>
+            <div class="text-gray-600 font-medium">Research Papers</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faculty Achievements Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-600 rounded-full px-6 py-3 text-sm font-medium mb-6">
+            🏆 Faculty Achievements
+          </span>
+          <h2 class="text-4xl md:text-6xl font-bold mb-6">
+            <span class="gradient-text">Excellence</span> in Action
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Celebrating our faculty's outstanding contributions and recognitions
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Achievement 1 -->
+          <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300">
+            <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-trophy text-yellow-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Chief Minister's Commendation</h3>
+            <p class="text-gray-600 mb-4">Dr. Michael Moses T honored with Chief Minister's Commendation for outstanding contribution to AI research and education.</p>
+            <div class="flex items-center text-sm text-indigo-600">
+              <i class="fas fa-calendar mr-2"></i>
+              <span>2024</span>
+            </div>
+          </div>
+          
+          <!-- Achievement 2 -->
+          <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-microscope text-blue-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Research Excellence</h3>
+            <p class="text-gray-600 mb-4">Faculty publications in top-tier journals and conferences, contributing to cutting-edge AI research.</p>
+            <div class="flex items-center text-sm text-indigo-600">
+              <i class="fas fa-chart-line mr-2"></i>
+              <span>Ongoing</span>
+            </div>
+          </div>
+          
+          <!-- Achievement 3 -->
+          <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-handshake text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Industry Partnerships</h3>
+            <p class="text-gray-600 mb-4">Strategic collaborations with leading companies like CISCO, REDHAT, MongoDB, and Oracle Academy.</p>
+            <div class="flex items-center text-sm text-indigo-600">
+              <i class="fas fa-building mr-2"></i>
+              <span>Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Footer with Quick Links & Contact -->
+    <footer class="bg-gray-900 text-white mt-16">
+      <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="text-lg font-bold gradient-text mb-2"><i class="fas fa-university"></i> AIML & DS Dept</h4>
+          <p>Empowering students with cutting-edge AI and Machine Learning education for tomorrow's challenges.</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold mb-2"><i class="fas fa-link"></i> Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="academics.html" class="hover:text-indigo-400">Academics</a></li>
+            <li><a href="labs.html" class="hover:text-indigo-400">Labs</a></li>
+            <li><a href="projects.html" class="hover:text-indigo-400">Projects</a></li>
+            <li><a href="directory.html" class="hover:text-indigo-400">Directory</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold mb-2"><i class="fas fa-envelope"></i> Contact Us</h4>
+          <p><i class="fas fa-envelope"></i> aiml@college.edu</p>
+          <p><i class="fas fa-phone"></i> +91-98765-43210</p>
+          <p><i class="fas fa-map-marker-alt"></i> Campus Building A, Floor 3</p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 py-6 text-center text-sm">&copy; 2025 AIML & DS Department. All rights reserved.</div>
+    </footer>
+    <!-- Modal JS -->
+    <script>
+      // Mobile Menu logic
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Auth Modal logic
+      const authBtn = document.getElementById('authBtn');
+      const authModal = document.getElementById('authModal');
+      const closeAuth = document.getElementById('closeAuth');
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+      const showSignup = document.getElementById('showSignup');
+      const showLogin = document.getElementById('showLogin');
+
+      authBtn.addEventListener('click', () => {
+        authModal.classList.remove('hidden');
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+      });
+      closeAuth.addEventListener('click', () => {
+        authModal.classList.add('hidden');
+      });
+      window.addEventListener('click', (e) => {
+        if (e.target === authModal) authModal.classList.add('hidden');
+      });
+      showSignup.addEventListener('click', () => {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+      });
+      showLogin.addEventListener('click', () => {
+        signupForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      });
+
+      // Carousel logic
+      const carouselImgs = document.querySelectorAll('.carousel-img');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let currentImg = 0;
+      function showImg(idx) {
+        carouselImgs.forEach((img, i) => {
+          img.style.opacity = i === idx ? '1' : '0';
+        });
+      }
+      prevBtn.addEventListener('click', () => {
+        currentImg = (currentImg - 1 + carouselImgs.length) % carouselImgs.length;
+        showImg(currentImg);
+      });
+      nextBtn.addEventListener('click', () => {
+        currentImg = (currentImg + 1) % carouselImgs.length;
+        showImg(currentImg);
+      });
+      setInterval(() => {
+        currentImg = (currentImg + 1) % carouselImgs.length;
+        showImg(currentImg);
+      }, 4000);
+    </script>
+  </body>
+</html>

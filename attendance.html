@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance - AIML & DS Department</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gradient-text {
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress"></div>
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="pictures/dept_logo.png" alt="Dept Logo" class="h-10 w-10 object-contain" />
+        <h1 class="text-xl font-bold gradient-text">AIML & DS Dept</h1>
+      </div>
+      <ul class="flex gap-6 items-center">
+        <li><a href="index.html" class="hover:text-indigo-500">Home</a></li>
+        <li><a href="academics.html" class="hover:text-indigo-500">Academics</a></li>
+        <li><a href="labs.html" class="hover:text-indigo-500">Labs</a></li>
+        <li><a href="projects.html" class="hover:text-indigo-500">Projects</a></li>
+        <li><a href="directory.html" class="hover:text-indigo-500">Directory</a></li>
+      </ul>
+      <div id="nav-auth" class="flex items-center gap-4 min-w-[120px] justify-end">
+        <!-- Auth buttons/user dropdown injected by JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 hidden">
+    <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-sm relative">
+      <button id="close-login-modal" class="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-2xl">&times;</button>
+      <h2 class="text-2xl font-bold mb-6 text-center gradient-text">Login</h2>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Email</label>
+          <input type="email" id="login-email" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" id="login-password" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white font-semibold rounded-lg py-2 hover:bg-indigo-700 transition">Login</button>
+    <section class="attendance-content glass-panel p-6 rounded-2xl shadow-lg bg-white flex flex-col gap-4">
+            <h2><i class="fas fa-user-graduate"></i> My Attendance</h2>
+            <div class="stats-container">
+              <div class="stat-item"><span class="stat-number">85%</span><span class="stat-label">Attendance Rate</span></div>
+              <div class="stat-item"><span class="stat-number">12</span><span class="stat-label">Classes Attended</span></div>
+              <div class="stat-item"><span class="stat-number">2</span><span class="stat-label">Classes Missed</span></div>
+            </div>
+            <div class="attendance-form">
+              <h3>Mark Today's Attendance</h3>
+              <button onclick="markMyAttendance()" class="btn-primary">
+                <i class="fas fa-check"></i> Mark Present
+              </button>
+            </div>
+            <table class="glow-table">
+              <thead>
+                <tr><th>Date</th><th>Time</th><th>Subject</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+      <!-- Modern Footer -->
+      <footer class="bg-white mt-16 shadow-inner border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="flex items-center gap-2">
+            <img src="pictures/dept_logo.png" alt="Dept Logo" class="h-8 w-8 object-contain" />
+            <span class="font-semibold text-gray-700">AIML & DS Department</span>
+          </div>
+          <nav class="flex gap-6 text-sm">
+            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="academics.html" class="hover:text-indigo-500">Academics</a>
+            <a href="labs.html" class="hover:text-indigo-500">Labs</a>
+            <a href="projects.html" class="hover:text-indigo-500">Projects</a>
+            <a href="directory.html" class="hover:text-indigo-500">Directory</a>
+          </nav>
+          <div class="text-xs text-gray-400">&copy; 2024 AIML & DS Dept. All rights reserved.</div>
+        </div>
+      </footer>
+                <tr><td>2025-01-15</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
+                <tr><td>2025-01-14</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
+                <tr><td>2025-01-13</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status absent">Absent</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- Faculty/Admin View -->
+        <div id="faculty-view" style="display:none;">
+    <section class="attendance-content glass-panel p-6 rounded-2xl shadow-lg bg-white flex flex-col gap-4">
+            <h2><i class="fas fa-chalkboard-teacher"></i> Attendance Management</h2>
+            <div class="stats-container">
+              <div class="stat-item"><span class="stat-number">45</span><span class="stat-label">Total Students</span></div>
+              <div class="stat-item"><span class="stat-number">42</span><span class="stat-label">Present Today</span></div>
+              <div class="stat-item"><span class="stat-number">93%</span><span class="stat-label">Attendance Rate</span></div>
+            </div>
+            <div class="attendance-controls">
+              <button onclick="markAllPresent()" class="btn-primary"><i class="fas fa-check-double"></i> Mark All Present</button>
+              <button onclick="generateReport()" class="btn-secondary"><i class="fas fa-file-export"></i> Generate Report</button>
+            </div>
+            <table id="attendanceTable" class="glow-table">
+              <thead>
+                <tr><th>Student Name</th><th>ID</th><th>Time</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Aakash Kumar</td><td>STU001</td><td>10:05 AM</td><td><span class="status present">Present</span></td><td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td></tr>
+                <tr><td>Divya Raj</td><td>STU002</td><td>10:02 AM</td><td><span class="status present">Present</span></td><td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td></tr>
+                <tr><td>Rahul Sharma</td><td>STU003</td><td>-</td><td><span class="status absent">Absent</span></td><td><button onclick="toggleAttendance(this)" class="btn-small">Mark Present</button></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- Access Denied -->
+        <div id="access-denied" style="display:none;">
+          <section class="about-dept glass-panel">
+            <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
+            <p>You do not have permission to access the attendance page.</p>
+            <a href="index.html" class="btn-primary">Return to Home</a>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section"><h4><i class="fas fa-university"></i> AIML & DS Department</h4><p>Empowering students with AI and ML education.</p></div>
+      <div class="footer-section"><h4><i class="fas fa-link"></i> Quick Links</h4><ul><li><a href="academics.html">Academics</a></li><li><a href="directory.html">Directory</a></li></ul></div>
+      <div class="footer-section"><h4><i class="fas fa-envelope"></i> Contact</h4><p>Email: aiml@college.edu</p><p>Phone: +91-98765-43210</p></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 AIML & DS Department. All rights reserved.</p></div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check if user has permission to view attendance
+      if (!checkAccess('manage_attendance') && !checkAccess('view_home')) {
+        return;
+      }
+
+      // Show appropriate view based on role
+      if (userRole === ROLES.STUDENT) {
+        document.getElementById('student-view').style.display = 'block';
+      } else if (userRole === ROLES.FACULTY || userRole === ROLES.ADMIN) {
+        document.getElementById('faculty-view').style.display = 'block';
+      }
+    });
+
+    function markMyAttendance() {
+      alert('Attendance marked successfully!');
+    }
+
+    function markAllPresent() {
+      document.querySelectorAll('#attendanceTable tbody tr').forEach(row => {
+        const statusCell = row.querySelector('.status');
+        statusCell.textContent = 'Present';
+        statusCell.className = 'status present';
+        const button = row.querySelector('button');
+        button.textContent = 'Mark Absent';
+      });
+      alert('All students marked as present!');
+    }
+
+    function generateReport() {
+      alert('Attendance report generated successfully!');
+    }
+
+
+    function toggleAttendance(button) {
+      const row = button.closest('tr');
+      const statusCell = row.querySelector('.status');
+      if (statusCell.classList.contains('present')) {
+        statusCell.textContent = 'Absent';
+        statusCell.className = 'status absent';
+        button.textContent = 'Mark Present';
+      } else {
+        statusCell.textContent = 'Present';
+        statusCell.className = 'status present';
+        button.textContent = 'Mark Absent';
+      }
+    }
+  </script>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section"><h4><i class="fas fa-university"></i> AIML & DS Department</h4><p>Empowering students with AI and ML education.</p></div>
+      <div class="footer-section"><h4><i class="fas fa-link"></i> Quick Links</h4><ul><li><a href="academics.html">Academics</a></li><li><a href="directory.html">Directory</a></li></ul></div>
+      <div class="footer-section"><h4><i class="fas fa-envelope"></i> Contact</h4><p>Email: aiml@college.edu</p><p>Phone: +91-98765-43210</p></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 AIML & DS Department. All rights reserved.</p></div>
+  </footer>
+</body>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - AIML & DS Department</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress"></div>
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="pictures/dept_logo.png" alt="Dept Logo" class="h-10 w-10 object-contain" />
+        <h1 class="text-xl font-bold gradient-text">AIML & DS Dept</h1>
+      </div>
+      <ul class="flex gap-6 items-center">
+        <li><a href="academics.html" class="hover:text-indigo-500">Academics</a></li>
+        <li><a href="labs.html" class="hover:text-indigo-500">Labs</a></li>
+        <li><a href="projects.html" class="hover:text-indigo-500">Projects</a></li>
+        <li><a href="directory.html" class="hover:text-indigo-500">Directory</a></li>
+      </ul>
+      <div id="nav-auth" class="flex items-center gap-4 min-w-[120px] justify-end">
+        <!-- Auth buttons/user dropdown injected by JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Hero Section -->
+  <section class="dashboard-hero text-center py-12 bg-gradient-to-r from-indigo-100 via-pink-100 to-indigo-100 mb-8 rounded-b-3xl shadow">
+    <div class="hero-content">
+      <h1 class="text-4xl font-extrabold gradient-text mb-2 flex justify-center items-center gap-2"><i class="fas fa-chart-line"></i> Dashboard</h1>
+      <p class="text-lg text-gray-700">Welcome to the AIML & DS Department dashboard. Quick access to all resources and analytics.</p>
+    </div>
+  </section>
+
+  <!-- Main Dashboard Content -->
+  <main class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Example Card 1 -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+      <i class="fas fa-book text-4xl text-indigo-400 mb-4"></i>
+      <h2 class="text-xl font-bold mb-2">Academics</h2>
+      <p class="text-gray-600 mb-4 text-center">View courses, curriculum, and academic resources.</p>
+      <a href="academics.html" class="btn-primary">Go to Academics</a>
+    </div>
+    <!-- Example Card 2 -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+      <i class="fas fa-flask text-4xl text-pink-400 mb-4"></i>
+      <h2 class="text-xl font-bold mb-2">Labs</h2>
+      <p class="text-gray-600 mb-4 text-center">Explore lab facilities and ongoing research.</p>
+      <a href="labs.html" class="btn-primary">Go to Labs</a>
+    </div>
+    <!-- Example Card 3 -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+      <i class="fas fa-project-diagram text-4xl text-indigo-400 mb-4"></i>
+      <h2 class="text-xl font-bold mb-2">Projects</h2>
+      <p class="text-gray-600 mb-4 text-center">Discover student and faculty projects.</p>
+      <a href="projects.html" class="btn-primary">Go to Projects</a>
+    </div>
+    <!-- Add more cards as needed -->
+  </main>
+          <input type="email" id="login-email" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" id="login-password" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white font-semibold rounded-lg py-2 hover:bg-indigo-700 transition">Login</button>
+      </form>
+      <div class="text-center mt-4 text-sm">
+        Don't have an account? <a href="signup.html" class="text-indigo-600 hover:underline">Sign up</a>
+      </div>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+
+  <!-- Hero -->
+  <section class="page-hero parallax" data-parallax="0.3">
+    <div class="hero-content">
+      <h1 class="typing-effect"><i class="fas fa-tachometer-alt"></i> Welcome to Your Dashboard</h1>
+      <p class="fade-in">Quick access to your tools and resources</p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main>
+    <div class="main-content-wrapper fade-in">
+      <div class="primary-content">
+
+        <!-- Student Dashboard -->
+        <div id="student-dashboard" style="display:none;">
+          <section class="glass-panel">
+            <h2><i class="fas fa-user-graduate"></i> Student Dashboard</h2>
+            <div class="card-grid">
+            <section class="dashboard-section glass-panel p-6 rounded-2xl shadow-lg bg-white flex flex-col gap-4">
+              <a href="attendance.html" class="dashboard-card">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>My Attendance</h3>
+                <p>Track your attendance and mark presence.</p>
+              </a>
+              <a href="analytics.html" class="dashboard-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Analytics</h3>
+                <p>View performance and attendance stats.</p>
+              </a>
+              <a href="academics.html" class="dashboard-card">
+                <i class="fas fa-book"></i>
+                <h3>Academics</h3>
+                <p>Access timetable and course materials.</p>
+              </a>
+            </section>
+              <a href="directory.html" class="dashboard-card">
+                <i class="fas fa-users"></i>
+                <h3>Directory</h3>
+                <p>Find faculty and student contacts.</p>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Faculty/Admin Dashboard -->
+        <div id="faculty-dashboard" style="display:none;">
+          <section class="glass-panel">
+            <h2><i class="fas fa-chalkboard-teacher"></i> Faculty/Admin Dashboard</h2>
+            <div class="card-grid">
+              <a href="attendance.html" class="dashboard-card">
+                <i class="fas fa-user-check"></i>
+                <h3>Attendance Management</h3>
+                <p>Mark and manage student attendance.</p>
+              </a>
+              <a href="analytics.html" class="dashboard-card">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Analytics</h3>
+                <p>View student performance and reports.</p>
+              </a>
+              <a href="academics.html" class="dashboard-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Academics</h3>
+                <p>Manage courses, schedules, and materials.</p>
+              </a>
+              <a href="directory.html" class="dashboard-card">
+                <i class="fas fa-address-book"></i>
+                <h3>Directory</h3>
+                <p>Faculty and student contact details.</p>
+              </a>
+              <a href="admin-tools.html" class="dashboard-card">
+                <i class="fas fa-cogs"></i>
+                <h3>Admin Tools</h3>
+                <p>Access advanced admin features.</p>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Access Denied -->
+        <div id="access-denied" style="display:none;">
+          <section class="glass-panel">
+            <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
+            <p>You do not have permission to access the dashboard.</p>
+            <a href="index.html" class="btn-primary">Return to Home</a>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section"><h4><i class="fas fa-university"></i> AIML & DS Department</h4><p>Empowering students with AI and ML education.</p></div>
+      <div class="footer-section"><h4><i class="fas fa-link"></i> Quick Links</h4><ul><li><a href="academics.html">Academics</a></li><li><a href="directory.html">Directory</a></li></ul></div>
+      <div class="footer-section"><h4><i class="fas fa-envelope"></i> Contact</h4><p>Email: aiml@college.edu</p><p>Phone: +91-98765-43210</p></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 AIML & DS Department. All rights reserved.</p></div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('currentUser');
+      const savedRole = localStorage.getItem('userRole');
+
+      if (!savedUser || !savedRole) {
+        document.getElementById('access-denied').style.display = 'block';
+        return;
+      }
+
+      if (savedRole === 'student') {
+        document.getElementById('student-dashboard').style.display = 'block';
+      } else if (savedRole === 'faculty' || savedRole === 'admin') {
+        document.getElementById('faculty-dashboard').style.display = 'block';
+      } else {
+        document.getElementById('access-denied').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
